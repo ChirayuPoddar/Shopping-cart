@@ -1,0 +1,29 @@
+<%- layout('/main/boilerplate.ejs') -%>
+
+<main class="shop-page catalog-page">
+  <section class="catalog-header">
+    <div>
+      <p class="section-kicker">Curated marketplace</p>
+      <h1>Discover products worth adding to your cart</h1>
+    </div>
+    <span class="catalog-count"><%= products.length %> products</span>
+  </section>
+
+<div class="product-grid">
+    <% for(let product of products){%>
+        <article class="card product-card">
+     <a href="/products/show/<%=product._id%>" class="product-image-link">
+       <img src="<%=product.image%>" class="card-img-top" alt="<%=product.name%>">
+     </a>
+  <div class="card-body">
+    <span class="product-badge">Featured</span>
+    <h5 class="card-title"><%=product.name%></h5>
+    <h6 class="card-title product-price">$ <%=product.price%></h6>
+    <p class="card-text"><%=product.desc%></p>
+    <a href="/products/show/<%=product._id%>" class="btn btn-primary">View Details</a>
+  </div>
+</article>
+          
+    <%}%>
+</div>
+</main>

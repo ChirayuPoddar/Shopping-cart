@@ -1,0 +1,32 @@
+<%- layout ('/main/boilerplate.ejs')-%>
+
+<main class="shop-page auth-page">
+<section class="auth-card">
+<p class="section-kicker">Welcome back</p>
+<h1>Login</h1>
+<form action="/login" method="POST">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Username</label>
+    <input
+      type="text"
+      class="form-control"
+      name="username"
+      id="exampleInputEmail1"
+      aria-describedby="emailHelp"
+      placeholder="Your username"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input
+      type="password"
+      class="form-control"
+      name="password"
+      id="exampleInputPassword1"
+      placeholder="Your password"
+    />
+  </div>
+  <button type="submit" class="btn btn-primary">Login</button>
+</form>
+</section>
+</main>

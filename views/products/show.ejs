@@ -1,0 +1,95 @@
+<%- layout('/main/boilerplate.ejs') -%>
+
+<main class="shop-page product-detail-page">
+<section class="product-detail-layout">
+<div class="product-media-panel">
+     
+
+    <div class="card product-detail-card">
+  <img src="<%= product.image %>" class="card-img-top"  alt="<%= product.name %>">
+  <div class="card-body">
+    <span class="product-badge">In stock</span>
+    <h4 class="card-title"><%=product.name%></h4>
+    <h6 class="card-title product-price">$ <%=product.price%></h6>
+    <p class="card-text"><%=product.desc%></p>
+
+    <div class="product-actions">
+    <button class="btn btn-primary" >Buy Now</button>
+     <button class="btn btn-secondary" >Add To Cart</button>
+    </div>
+   <%if(currentUser && product.author  && currentUser._id.equals(product.author._id)){%>
+    <div class="seller-actions">
+    <a class="btn btn-warning" href="/products/<%=product._id%>/edit"> Edit</a>
+
+     <form action="/products/<%=product._id%>/delete?_method=DELETE" method="POST">
+     <button type="submit" class="btn btn-danger"> Delete</button>
+     </form>
+    </div>
+
+
+   <%}%>
+       </div>
+</div>
+
+</div>
+
+<div class="reviews">
+ <div class="reviews-header">
+  <p class="section-kicker">Customer feedback</p>
+  <h1>Reviews Section</h1>
+ </div>
+ <form action="/products/<%=product._id%>/reviews" method="POST">
+
+
+  <!-- //startablity -->
+ 
+<fieldset class="starability-basic">
+  <input type="radio" id="first-rate1" name="rating" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="rating" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="rating" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="rating" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="rating" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+
+
+
+
+
+
+  <div class="form-group mt-4">
+    <label for="exampleInputEmail1">Leave your Comment :</label>
+    <textarea rows="5" name="comment" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Share what stood out"> </textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary mt-2">Submit Review</button>
+ </form>
+
+ <div class="mt-5">
+  <h3><strong> <%= product.reviews.length!==0? "Reviews": "No Reviews Yet!!!" %> </strong></h3>
+   <%for(let review of product.reviews){%>
+        <div class="card review-card mt-3">
+  <div class="card-header">
+     <p class="starability-result" data-rating="<%=review.rating%>">
+    Rated: <%=review.rating%> stars
+  </p>
+    
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item"><%=review.comment%></li>
+    
+  </ul>
+  <form action="/products/<%=product._id%>/reviews/delete/<%=review._id%>?_method=DELETE" method="POST">
+    <button class="btn-danger btn">Delete</button>
+  </form>
+</div>
+   <%}%>
+ </div>
+</div>
+
+</section>
+</main>

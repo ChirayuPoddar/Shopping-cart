@@ -1,0 +1,63 @@
+<%- layout('/main/boilerplate.ejs') -%>
+<main class="shop-page form-page">
+<div class="form-shell">
+  <p class="section-kicker">Seller dashboard</p>
+  <h1>Add New Product</h1>
+  <form
+    class="needs-validation"
+    action="/products/create"
+    method="POST"
+    novalidate
+  >
+    <div class="form-group">
+      <label for="exampleInputEmail1">Name</label>
+      <input
+        type="text"
+        name="name"
+        class="form-control"
+        id="exampleInputEmail1"
+        aria-describedby="emailHelp"
+        placeholder="Product name"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label for="exampleInputEmail1">Price</label>
+      <input
+        type="Number"
+        name="price"
+        class="form-control"
+        id="exampleInputEmail1"
+        aria-describedby="emailHelp"
+        placeholder="Price"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label for="exampleInputPassword1">Image URL</label>
+      <input
+        type="text"
+        name="image"
+        class="form-control"
+        placeholder="https://example.com/product.jpg"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="exampleInputEmail1">Desc</label>
+      <input
+        type="text"
+        name="desc"
+        class="form-control"
+        id="exampleInputEmail1"
+        aria-describedby="emailHelp"
+        placeholder="Short product description"
+        required
+      />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Publish Product</button>
+  </form>
+</div>
+</main>

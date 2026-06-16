@@ -1,0 +1,33 @@
+<nav class="navbar navbar-expand-lg shop-navbar">
+  <div class="container">
+    <a class="navbar-brand shop-brand" href="/products">
+      <span class="shop-brand-mark">S</span>
+      <strong>ShoppingYahaSe</strong>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse shop-nav-content" id="navbarNav">
+      <ul class="navbar-nav shop-nav-links">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/products">Shop</a>
+        </li>
+        <% if(currentUser && currentUser.role && currentUser.role === "Seller") { %>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/products/new">Sell Product</a>
+        </li> 
+        <% } %>
+        
+      </ul>
+      <div class="shop-account-links">
+      <% if(currentUser) { %>
+    <span class="shop-user-chip">Hi, <%= currentUser.username %></span>
+    <a class="shop-link-button" href="/logout">Logout</a>
+<% } else { %>
+    <a class="shop-link-button" href="/login">Login</a>
+    <a class="shop-link-button shop-link-button-primary" href="/signup">Signup</a>
+<% } %>
+      </div>
+    </div>
+  </div>
+</nav>
